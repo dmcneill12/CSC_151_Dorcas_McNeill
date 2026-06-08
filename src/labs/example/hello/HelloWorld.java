@@ -1,4 +1,4 @@
-package src.labs.example;
+package src.labs.example.hello;
 /*
 @Author: Dorcas McNeill
 @Date: 5/28/2026
