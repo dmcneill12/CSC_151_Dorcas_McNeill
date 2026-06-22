@@ -20,7 +20,7 @@ public class Main {
         //Call to calculate momentum
         double momentumResult = physics.getMomentum(10,20);
         System.out.println("The momentum is: " + momentumResult );
-
+ 
         //Calculate velocity without time
         double velocityWithoutTime = physics.getVelocityWithoutTime();
         System.out.println("The velocity without time is: " + velocityWithoutTime + " miles per hour.");
