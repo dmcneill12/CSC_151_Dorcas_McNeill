@@ -76,7 +76,7 @@ public static double getForce(double mass, double acceleration){
     // t = sqrt(2s/a)
     double time = Math.sqrt((2 * displacement) / acceleration);
     return time;
- }
+ } 
  public static double getAvgVelocityInUniformMotion(double displacement, double time){
     // v = s/t
     double velocity = displacement / time;
