@@ -68,10 +68,41 @@ public class Main {
         //Call to calculate velocity vector of missle
         double velocityVectorResult = physics.getVelocityVectorOfMissle(10, 20);
         System.out.println("Velocity vector of missle is: " + velocityVectorResult + "mph.");
+        
+        
+        //Call to calculate hypotenuse of triangle
+        double hyptResult = physics.getHypotenuseOfTriangle(4,3 );
+        System.out.println("The angle theta for the right triangle is: " + hyptResult + " degrees.");
+
+        double hypotenuse = Math.sqrt((3 * 3) + (4 * 4));
+        System.out.println("The hypotenuse of the triangle is: " + hypotenuse + " inches.");
+
+
+     
+
+
+
+        //Checking to see if angle is greater that 37 or less than 36.87 degrees
+        if(hyptResult > 37 || hyptResult < 36.87){
+            physics.logInvalidAngleInfo(hyptResult);
+        }
+        else{
+            physics.logValidAngleInfo(hyptResult);
+        }
+
+        //Call to calculate distance from the Earth to the Sun
+        double lightSpeed = physics.getLightSpeedInMPH();
+        double timeFromSunToEarth = physics.getTimeFromSunToEarthInHours();
+        double earthToSunDistance = physics.getDistance(lightSpeed, timeFromSunToEarth);
+
+        System.out.println("The calculated distance from Earth to Sun is: " + earthToSunDistance + " miles.");
+        double knownDistance = physics.getKnownDistanceToEarth();
+        
+        if(earthToSunDistance != knownDistance){physics.logEarthToSunInvalidDistance();
     }
 
 }   
-    
+}
 
 
 

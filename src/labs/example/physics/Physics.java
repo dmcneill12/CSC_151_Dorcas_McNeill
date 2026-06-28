@@ -92,5 +92,44 @@ public static double getForce(double mass, double acceleration){
     double velocity = Math.sqrt((velocityX * velocityX) + (velocityY * velocityY));
     return velocity;
  }
+//Calculates hypotenuse of a right triangle
+ public static double getHypotenuseOfTriangle(int y, int x){
+
+   double hypotenuse = Math.sqrt((x * x) + (y * y));
+   
+   double angleInRadians = Math.atan2(y,x);
+   double angleInDegrees = angleInRadians * 180 / 3.1415;
+   
+   return angleInDegrees;
+ }
+ //If statement is not true
+ public static void logInvalidAngleInfo(double angle){
+    System.out.println("Logging the angle " + angle + " degrees. This is not a right angle.");
+}
+
+//If statement is true
+public static void logValidAngleInfo(double angle){
+    System.out.println("Logging the angle " + angle + " degrees. This is a valid 3-4-5 triangle.");
+}
+
+public static double getLightSpeedInMPH(){
+   double lightSpeedInMPH = 186282 * 3600; //3600 seconds in an hour
+   return lightSpeedInMPH;
+}
+
+public static double getTimeFromSunToEarthInHours(){
+   double timeInHours = 92947266.72 / getLightSpeedInMPH();
+   return timeInHours;
+}
+
+public static double getKnownDistanceToEarth(){
+   double knownDistance = 92947266.72;
+   return knownDistance;
+}
+
+public static void logEarthToSunInvalidDistance(){
+   System.out.println("Calculated distance of Earth to Sun is invalid");
+}
+
 
 }
