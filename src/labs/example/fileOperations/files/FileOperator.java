@@ -1,7 +1,7 @@
 //@Author: Dorcas McNeill
 //@Date: 7/7/2026
 //@Purpose: This class allowes us to operate on files in the files directory
-package src.labs.example.fileOperations.files;
+package labs.example.fileOperations.files;
 
 
 import java.io.*;
