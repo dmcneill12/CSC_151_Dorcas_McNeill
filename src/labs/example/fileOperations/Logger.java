@@ -9,9 +9,11 @@ import java.util.*;
 
 public class Logger {
 
-public static final String FILE_PATH = "C:\\Users\\mcnei\\OneDrive\\Email attachments\\Documents\\Java\\CSC_151_Dorcas_McNeill\\src\\labs\\example\\fileOperations\\";
-public static final String ERROR_LOG_FILE = FILE_PATH + "logs\\api_error.log";
+    //File path to  directory with api file
+    public static final String FILE_PATH = "C:\\Users\\mcnei\\OneDrive\\Email attachments\\Documents\\Java\\CSC_151_Dorcas_McNeill\\src\\labs\\example\\fileOperations\\";
 
+    //Full path to api file
+    public static final String ERROR_LOG_FILE = FILE_PATH + "logs\\api_error.log";
 
 
 //Entry point to Java class
@@ -21,7 +23,7 @@ public static void main(String[] args){
     //Opening error log & storing BufferedReader object
     BufferedReader br2 = openErrorLog();
 
-    //Passing file into method that counts log types
+    //Passing file into method that will count log types
     getCountOfErrorTypes(br2);
 
     //Closing api file after done processing
@@ -30,7 +32,7 @@ public static void main(String[] args){
     //Reopening file after it was closed
     BufferedReader br3 = openErrorLog();
 
-    //finding if limit exceeds and endpoints
+    //Count of memory exceeded erros & endpoints
     getMemoryLimitExceededCount(br3);
 
     br3.close(); //Closing file again after processing 
@@ -41,15 +43,11 @@ public static void main(String[] args){
 
 }
 
-
+//This method opens api file and returning BufferedReader object
 public static BufferedReader openErrorLog(){
-
-    File file = new File(ERROR_LOG_FILE); //File object directs program to api fie
-
-    //If file fails to open
-    //Opening api file
+    
     try{
-
+        //Opening api file
         BufferedReader br = new BufferedReader(new FileReader(ERROR_LOG_FILE));
         //Returns as BufferedReader so other methods can access/read file
         return br;
@@ -62,7 +60,7 @@ public static BufferedReader openErrorLog(){
 
     }
 
-
+//This method counts all error types
 public static void getCountOfErrorTypes(BufferedReader file){
     
     int countError = 0;
@@ -82,7 +80,6 @@ public static void getCountOfErrorTypes(BufferedReader file){
         countError++;
 
             }
-
             if(line.contains("[WARN]")){
                 countWarn++;
             }
@@ -97,7 +94,8 @@ public static void getCountOfErrorTypes(BufferedReader file){
             line = file.readLine();
         }
         //Printing num of log types
-        System.out.println("Error Type Counts:");
+        System.out.println("Count Of Error Types: ");
+        System.out.println("Error count: " + countError);
         System.out.println("Warn count: " + countWarn);
         System.out.println("Info count: " + countInfo);
         System.out.println("Debug count: " + countDebug);
@@ -108,66 +106,57 @@ public static void getCountOfErrorTypes(BufferedReader file){
 
 }
 
-
+//This method counts memory limit exceeded erros and displays their endpoints
 private static void getMemoryLimitExceededCount(BufferedReader file){
 
     //Storing endpoints where the errors occur
-    ArrayList<String> endPoints = new ArrayList<>();  
+    ArrayList<String> memoryEP = new ArrayList<>();  
 
-    //Counter for errors
-    int errorCount = 0;
+    //Count how many times memory limit was exceeded
+    int memLimitCount = 0;
+
     try{
-
         //Reading first line
         String line = file.readLine();
 
         //Read file until end
         while(line != null){
 
-            //Checking for memory limit error
+            //Checking if lines contains limit exceeded message
             if(line.contains("Memory limit exceeded")){
 
-                //Keeps track of error count
-                errorCount++;
+                //Increase memory limit count
+                memLimitCount++;
 
-                //Splitting entry to isolate endpoint
-                String[] errorInfo = line.split("\\\\| Endpoint: ");
+                //api file stores endpoints as :  | Endpoint: /api/v1/....
+                //Split to isolate endpoint value
+                String[] epResult = line.split("Endpoint: ");
 
-                if(errorInfo.length > 1){
-                    String endP = errorInfo[1].trim();
-                    endPoints.add(endP);
-                
-                }   
+                //Ensuring endpoint exists before storage
+                if(epResult.length >1){
+                    //removing extra spaces
+                    String ep = epResult[1].trim();
+                    //Storing in ArrayList
+                    memoryEP.add(ep);
+                }
             }
             //Read next line 
             line = file.readLine();
-
-          
              }
 
             //Display num of errors found
-             System.out.println("Memory limit exceeded count: " + errorCount);
+             System.out.println("Memory limit exceeded count: " + memLimitCount);
 
              //Display every occurence 
              System.out.println("Endpoints: ");
-             for (String currentEndpoint: endPoints){
-                System.out.println("--" + currentEndpoint);
 
+             //Enhanced for statement iterates through each endpoint stored in memoryEP
+             for (String endpoint: memoryEP){
+                System.out.println("->" + endpoint);
         }
-
     }
     catch(IOException e){
         System.out.println("Error reading api log");
-    }
-
-
-
-
-    
+    }    
 }
-
-
-
-
-
 }
