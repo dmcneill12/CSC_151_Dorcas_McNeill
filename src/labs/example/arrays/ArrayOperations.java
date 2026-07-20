@@ -1,4 +1,4 @@
-package src.labs.example.arrays;
+package labs.example.arrays;
 //@Author: Dorcas McNeill
 //@Date: 6/23/2026
 //@Purpose: Arrays Lab

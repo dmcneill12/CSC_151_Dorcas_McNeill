@@ -1,4 +1,4 @@
-package src.labs.example.physics;
+package labs.example.physics;
 
 /*
 @Author: Dorcas McNeill

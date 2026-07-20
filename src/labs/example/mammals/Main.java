@@ -1,4 +1,4 @@
-package src.labs.example.mammals;
+package labs.example.mammals;
 //@Author: Dorcas McNeill
 //@Date: 6/11/2026
 //@Purpose: Main class for Mammal lab
