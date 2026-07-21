@@ -1,6 +1,6 @@
 //@Author: Dorcas McNeill
 //@Date: 7/15/2026
-//@Purpose: This class allowes us read from a log file and gain insights into the information
+//@Purpose: This class allows us read from a log file and gain insights into the information
 
 package labs.example.fileOperations;
 
@@ -106,7 +106,7 @@ public static void getCountOfErrorTypes(BufferedReader file){
 
 }
 
-//This method counts memory limit exceeded erros and displays their endpoints
+//This method counts memory limit exceeded errors and displays their endpoints
 private static void getMemoryLimitExceededCount(BufferedReader file){
 
     //Storing endpoints where the errors occur
@@ -147,7 +147,7 @@ private static void getMemoryLimitExceededCount(BufferedReader file){
             //Display num of errors found
              System.out.println("Memory limit exceeded count: " + memLimitCount);
 
-             //Display every occurence 
+             //Display every occurrence
              System.out.println("Endpoints: ");
 
              //Enhanced for statement iterates through each endpoint stored in memoryEP
