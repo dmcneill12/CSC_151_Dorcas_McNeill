@@ -25,6 +25,7 @@ public static void main(String[] args){
 //Chatbot title
 System.out.println("Simple Chatbot using Gemini 3.6 Flash API");
 System.out.println("-----------------------------------------");
+System.out.println("Type 'exit' to end conversation.");
 
 //Allows user to enter messages to be sent to Gemini as a prompt
 Scanner inputScanner = new Scanner(System.in);
